@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NoWahala AI: your AI receptionist on WhatsApp</title>
+    <meta name="description"
+        content="NoWahala AI answers customer messages on WhatsApp, handles booking requests and keeps customers and orders in one dashboard.">
+    <link rel="icon" href="img/mark.jpg">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #05080b;
+            --leaf: #0b3d24;
+            --go: #19e66b;
+            --paper: #f3f8f4;
+            --sun: #ffd35c
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font: 17px/1.6 Figtree, system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--ink)
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+            line-height: 1.05;
+            letter-spacing: -.02em
+        }
+
+        h1 {
+            font-size: clamp(2.7rem, 7vw, 5.2rem)
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            margin-bottom: 16px
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px
+        }
+
+        .w {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 22px
+        }
+
+        section {
+            padding: 84px 0
+        }
+
+        nav {
+            background: var(--ink);
+            color: #fff
+        }
+
+        nav .w {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-block: 10px
+        }
+
+        .brand {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: 600
+        }
+
+        .brand img {
+            width: 42px
+        }
+
+        a {
+            color: inherit
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--go);
+            color: var(--ink);
+            font-weight: 600;
+            text-decoration: none;
+            padding: 13px 24px;
+            border-radius: 99px
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--sun);
+            outline-offset: 3px
+        }
+
+        .hero {
+            background: var(--leaf);
+            color: #fff
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 52px;
+            align-items: center
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 34em;
+            margin: 22px 0 30px
+        }
+
+        .chat {
+            background: #efe7dc;
+            color: #111;
+            border-radius: 30px;
+            padding: 18px;
+            border: 9px solid var(--ink);
+            min-height: 470px;
+            transform: rotate(2deg)
+        }
+
+        .chat small {
+            display: block;
+            text-align: center;
+            margin-bottom: 10px
+        }
+
+        .m {
+            background: #fff;
+            padding: 10px 14px;
+            border-radius: 4px 16px 16px;
+            margin: 0 40px 10px 0;
+            animation: in .4s both;
+            animation-delay: calc(var(--d)*1.3s)
+        }
+
+        .m.ai {
+            background: #d6fbc9;
+            margin: 0 0 10px 40px;
+            border-radius: 16px 4px 16px 16px
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(.96)
+            }
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 36px;
+            padding: 0;
+            list-style: none;
+            counter-reset: s
+        }
+
+        .steps li {
+            counter-increment: s;
+            border-top: 4px solid var(--leaf);
+            padding-top: 16px
+        }
+
+        .steps h3::before {
+            content: counter(s) ". "
+        }
+
+        .shot {
+            width: 100%;
+            border-radius: 16px;
+            display: block;
+            box-shadow: 0 24px 50px #05251540
+        }
+
+        .alt {
+            background: #fff
+        }
+
+        .flip {
+            grid-template-columns: 1fr 1.2fr
+        }
+
+        .who {
+            background: var(--sun)
+        }
+
+        .who p {
+            font: 700 clamp(1.5rem, 3.5vw, 2.4rem)/1.35 'Bricolage Grotesque', sans-serif
+        }
+
+        .price {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px
+        }
+
+        .plan {
+            background: #fff;
+            padding: 32px;
+            border-radius: 22px
+        }
+
+        .plan.f {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .plan b {
+            display: block;
+            font: 800 2.8rem 'Bricolage Grotesque', sans-serif
+        }
+
+        .plan p {
+            margin-bottom: 20px
+        }
+
+        details {
+            border-bottom: 1px solid #0b3d2440;
+            padding: 18px 0
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        footer {
+            background: var(--ink);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center
+        }
+
+        footer .btn {
+            margin: 20px 0 30px
+        }
+
+        @media(max-width:800px) {
+
+            .two,
+            .steps,
+            .price {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 56px 0
+            }
+
+            .chat {
+                transform: none
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .m {
+                animation: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        html {
+            scroll-padding-top: 20px
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            pointer-events: none
+        }
+
+        .hero::before {
+            inset: -25%;
+            background: radial-gradient(circle at 25% 30%, #19e66b66, transparent 32%), radial-gradient(circle at 75% 65%, #00b3a466, transparent 30%), radial-gradient(circle at 70% 20%, #ffd35c33, transparent 22%);
+            animation: drift 14s ease-in-out infinite alternate
+        }
+
+        .hero::after {
+            inset: 0;
+            background: radial-gradient(#ffffff2e 1.2px, transparent 1.6px) 0 0/24px 24px;
+            -webkit-mask-image: linear-gradient(120deg, #000, transparent 75%);
+            mask-image: linear-gradient(120deg, #000, transparent 75%)
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate(7%, -5%) scale(1.12)
+            }
+        }
+
+        .phone {
+            position: relative;
+            width: min(340px, 100%);
+            margin: auto;
+            background: #101418;
+            padding: 11px;
+            border-radius: 48px;
+            box-shadow: 0 0 0 2px #5b646b, 0 40px 70px #0009;
+            animation: rise 1s .3s both
+        }
+
+        .phone::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 96px;
+            height: 26px;
+            margin-left: -48px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 1
+        }
+
+        .screen {
+            border-radius: 38px;
+            overflow: hidden;
+            background: #efe7dc;
+            color: #111;
+            font-size: 14.5px;
+            line-height: 1.45
+        }
+
+        .bar {
+            background: #075e54;
+            color: #fff;
+            padding: 54px 18px 12px;
+            font-weight: 600
+        }
+
+        .bar small {
+            display: block;
+            font-weight: 400;
+            opacity: .8
+        }
+
+        .msgs {
+            padding: 14px 10px;
+            min-height: 440px
+        }
+
+        .type {
+            margin: 0 10px;
+            padding: 10px 16px;
+            background: #fff;
+            border-radius: 30px;
+            color: #667
+        }
+
+        .m {
+            margin-right: 34px;
+            animation-delay: calc(1.2s + var(--d)*1.2s)
+        }
+
+        .m.ai {
+            margin-left: 34px
+        }
+
+        .screen .type {
+            margin-bottom: 14px
+        }
+
+        .links {
+            display: flex;
+            gap: 26px;
+            align-items: center
+        }
+
+        .links a:not(.btn) {
+            text-decoration: none
+        }
+
+        .zoom {
+            all: unset;
+            cursor: zoom-in;
+            display: block;
+            position: relative;
+            width: 100%
+        }
+
+        .zoom:focus-visible {
+            outline: 3px solid var(--leaf);
+            outline-offset: 4px
+        }
+
+        .zoom span {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: var(--ink);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 14px
+        }
+
+        dialog {
+            width: 96vw;
+            max-width: 1300px;
+            max-height: 92vh;
+            margin: auto;
+            padding: 0;
+            border: 0;
+            border-radius: 14px;
+            background: var(--ink);
+            overflow: auto
+        }
+
+        dialog::backdrop {
+            background: #000d
+        }
+
+        dialog img {
+            display: block;
+            width: 100%;
+            cursor: zoom-in
+        }
+
+        dialog img.big {
+            width: 1300px;
+            max-width: none;
+            cursor: zoom-out
+        }
+
+        dialog button {
+            position: sticky;
+            top: 8px;
+            left: 8px;
+            margin: 8px;
+            border: 0;
+            cursor: pointer
+        }
+
+        .top {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 5;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+            background: var(--go);
+            font-size: 22px;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .top.off {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px)
+        }
+
+        h1 span {
+            display: inline-block;
+            animation: rise .8s cubic-bezier(.2, .8, .2, 1) both;
+            animation-delay: calc(var(--i)*.11s)
+        }
+
+        .hero .two>div:first-child>p {
+            animation: rise .8s .6s both
+        }
+
+        .hero .two>div:first-child>.btn {
+            animation: rise .8s .8s both
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(34px);
+                filter: blur(8px)
+            }
+        }
+
+        @media(max-width:800px) {
+            .links a:not(.btn) {
+                font-size: 14px
+            }
+
+            .links {
+                gap: 12px
+            }
+
+            .brand span {
+                display: none
+            }
+
+            .hero {
+                padding-top: 44px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .hero::before,
+            .phone,
+            h1 span,
+            .hero p,
+            .hero .btn {
+                animation: none !important
+            }
+        }
+
+        .m.note {
+            margin: 0 auto 10px;
+            width: fit-content;
+            background: #fff3c4;
+            border-radius: 10px;
+            font-size: 12.5px;
+            padding: 4px 12px
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="w"><span class="brand"><img src="img/mark.jpg" alt=""><span>NoWahala AI</span></span>
+            <div class="links"><a href="#how">How it works</a><a href="#price">Pricing</a><a class="btn wa"
+                    href="#">Chat with us</a></div>
+        </div>
+    </nav>
+    <main>
+        <section class="hero">
+            <div class="w two">
+                <div>
+                    <h1><span style="--i:0">Customer</span> <span style="--i:1">don</span> <span
+                            style="--i:2">message?</span> <span style="--i:3">No</span> <span
+                            style="--i:4">wahala.</span></h1>
+                    <p>NoWahala AI is your receptionist on WhatsApp. It answers common questions, takes booking requests
+                        and helps with order enquiries, using your own services, prices and opening hours.</p>
+                    <a class="btn wa" href="#">Get started on WhatsApp</a> &nbsp; <a href="#price">See pricing</a>
+                </div>
+                <div class="phone" aria-label="Example conversation">
+                    <div class="screen">
+                        <div class="bar">Amaka’s salon chat<small>Example conversation</small></div>
+                        <div class="msgs">
+                            <div class="m" style="--d:0">Good evening. You dey open on Saturday?</div>
+                            <div class="m ai" style="--d:1">Good evening! Yes, we open Saturday, 9am to 6pm. Would you
+                                like to book?</div>
+                            <div class="m" style="--d:2">Yes, braids. 11am.</div>
+                            <div class="m ai" style="--d:3">11am Saturday for braids. What name should I put?</div>
+                            <div class="m" style="--d:4">Amaka</div>
+                            <div class="m ai" style="--d:5">Thanks, Amaka. I’ve sent your request. Your slot is not
+                                reserved until the salon confirms it.</div>
+                            <div class="m note" style="--d:6.4">The salon confirmed the booking</div>
+                            <div class="m ai" style="--d:7.2">Slot confirmed. Thank you, Amaka!</div>
+                        </div>
+                        <div class="type">Message</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="how">
+            <div class="w">
+                <h2>How you go take start</h2>
+                <ol class="steps">
+                    <li>
+                        <h3>Tell it about your business</h3>Add your services or products, prices and opening hours.
+                    </li>
+                    <li>
+                        <h3>Connect WhatsApp</h3>Link your business’s WhatsApp so the assistant can receive and reply to
+                        messages.
+                    </li>
+                    <li>
+                        <h3>Manage from one place</h3>Follow conversations, confirm appointments and keep track of
+                        orders.
+                    </li>
+                </ol>
+            </div>
+        </section>
+        <section class="alt">
+            <div class="w two">
+                <div>
+                    <h2>See your day at a glance</h2>
+                    <p>Appointments, customers and order value sit on one dashboard. Confirmed appointments get WhatsApp
+                        reminders 24 hours and 2 hours before.</p>
+                </div>
+                <button class="zoom" type="button"><img class="shot" src="img/dashboard.jpg"
+                        alt="NoWahala AI dashboard showing demo data" loading="lazy"><span>Click to
+                        enlarge</span></button>
+            </div>
+        </section>
+        <section>
+            <div class="w two flip"><button class="zoom" type="button"><img class="shot" src="img/orders.jpg"
+                        alt="Orders list showing demo data" loading="lazy"><span>Click to enlarge</span></button>
+                <div>
+                    <h2>No more scrolling to find that order</h2>
+                    <p>Each order has its customer, items, total and status. Your owner, managers and staff each get
+                        their own level of access.</p>
+                    <p>You can also prepare broadcast audiences with consent and opt-out checks. Automatic bulk sending
+                        is not available yet.</p>
+                </div>
+            </div>
+        </section>
+        <section class="who">
+            <div class="w">
+                <p>Made for salons, barbers, spas, fashion designers, food vendors, online sellers, clinics, event
+                    planners, repair shops and anybody wey customers dey message.</p>
+            </div>
+        </section>
+        <section id="price">
+            <div class="w">
+                <h2>Simple pricing</h2>
+                <div class="price">
+                    <div class="plan f">
+                        <h3>Founders deal</h3><b>₦70,000</b>
+                        <p>For 3 months, setup included. All available features and unlimited usage during the offer.
+                            Limited places for founding customers. You save ₦10,000.</p><a class="btn wa" href="#">Claim
+                            founders deal</a>
+                    </div>
+                    <div class="plan">
+                        <h3>Standard</h3><b>₦15,000<small style="font-size:1rem"> a month</small></b>
+                        <p>Plus a one-time ₦35,000 setup fee. Includes all available features.</p><a class="btn wa"
+                            href="#">Ask about Standard</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="alt">
+            <div class="w">
+                <h2>Questions people ask</h2>
+                <details>
+                    <summary>Does a booking get confirmed automatically?</summary>A pending request does not reserve a
+                    slot. You confirm it from your dashboard.
+                </details>
+                <details>
+                    <summary>Can I use it on my phone?</summary>Yes. It works in your browser and can be installed as an
+                    app on supported devices.
+                </details>
+                <details>
+                    <summary>Does it work with Instagram?</summary>Instagram messaging is coming soon. WhatsApp is the
+                    channel to use today.
+                </details>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="w">
+            <h2>Your Business. Your AI Staff.</h2><a class="btn wa" href="#">Get started on WhatsApp</a>
+            <p>NoWahala AI is developed by <a href="https://www.craftlogiclabs.ng">CraftLogic Labs Limited</a></p>
+        </div>
+    </footer>
+    <dialog><button class="btn" type="button">Close</button><img alt=""></dialog>
+    <button class="top off" type="button" aria-label="Back to top">↑</button>
+    <script>
+        const d = document.querySelector("dialog"), big = d.querySelector("img"), top_ = document.querySelector(".top");
+        document.querySelectorAll(".zoom").forEach(z => z.onclick = () => { const i = z.querySelector("img"); big.src = i.src; big.alt = i.alt; big.className = ""; d.showModal() });
+        big.onclick = () => big.classList.toggle("big");
+        d.querySelector("button").onclick = () => d.close();
+        d.onclick = e => { if (e.target === d) d.close() };
+        addEventListener("scroll", () => top_.classList.toggle("off", scrollY < 500), { passive: true });
+        top_.onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+
+        // PUT YOUR SALES WHATSAPP NUMBER HERE, e.g. "2348012345678"
+        const WHATSAPP = "2348162204138";
+        const url = WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello, I want to try NoWahala AI") : "https://www.craftlogiclabs.ng";
+        document.querySelectorAll(".wa").forEach(a => a.href = url);
+    </script>
+</body>
+
+</html>
